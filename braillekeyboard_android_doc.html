@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrailleKeyboard for Android Documentation</title>
+<meta name="description" content="Accessible HTML documentation for the BrailleKeyboard project">
+<style>
+:root {
+  color-scheme: light dark;
+  --max-width: 72rem;
+  --spacing: 1rem;
+  --radius: 0.5rem;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+  background: Canvas;
+  color: CanvasText;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: Canvas;
+  border: 2px solid currentColor;
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+}
+
+header, main, footer {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 1.5rem;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+}
+
+.anchor-link {
+  text-decoration: none;
+  font-size: 0.8em;
+  margin-left: 0.3rem;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.toc {
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+th, td {
+  border: 1px solid currentColor;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+caption {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+code {
+  font-family: ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header>
+  <nav aria-label="Breadcrumb">
+    <p><a href="./index.html">&larr; Return to BrailleKeyboard Home</a></p>
+  </nav>
+  <h1>BrailleKeyboard for Android Documentation</h1>
+</header>
+
+<main id="main-content">
+
+<nav aria-label="Table of contents" class="toc">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#setup">Setup</a></li>
+    <li><a href="#basics">Basics</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#wordsigns">Wordsigns</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#known-issue">Known Issue</a></li>
+  </ul>
+</nav>
+
+<h2 id="introduction">Introduction <a class="anchor-link" href="#introduction" aria-label="Link to section Introduction">#</a></h2>
+<p>This is an app which uses the standard Android mechanism to replace the standard keyboard with a custom one. In this case the standard Qwerty keyboard is replaced by one that consists of 6 large dots corresponding to those of a Braille cell.</p>
+
+<p>The keyboard can be used as a direct replacement for the system keyboard, taking up just part of the screen, or it can be used in full screen mode, allowing the physical dimensions of the device to guide users to the cell dots. Either way, the device can be held naturally, screen towards the user. If your hand is large enough for your device, most likely a phone, it can even be used one handed. This also allows the user to interact more easily with other on-screen components. There is no need to turn your device away from you, place it on a surface, or to use both hands simultaneously.</p>
+
+<p>Braille codes are input by swiping between the dots and releasing when the required dots for the cell are selected. The dots can be selected in any order; all that matters is which dots are selected when you raise your finger.</p>
+
+<p>The app implements Unified English Braille (UEB) based upon The Rules of Unified English Braille, Second Edition 2013. The keyboard supports Grade 1 and Grade 2 Unified English Braille (UEB).</p>
+
+
+
+<h3 id="prerequisites">Prerequisites <a class="anchor-link" href="#prerequisites" aria-label="Link to section Prerequisites">#</a></h3>
+<p>BrailleKeyboard will run on all Android versions from 26, which corresponds to Android 8.0 (Oreo) and later. That covers approximately 96% of Android devices currently in use globally, and at least 99% in most UEB using nations.</p>
+
+
+<h2 id="setup">Setup <a class="anchor-link" href="#setup" aria-label="Link to section Setup">#</a></h2>
+<p>Changing keyboards requires a couple of steps to be taken by the user in the system settings, and can't be done automatically. However, the app makes getting to the right places easy. Opening the BrailleKeyboard as an app, ie. from its icon, will always take you to the Settings screen. The first two buttons in that screen will take you to the required part of the system settings and give feedback on whether the setting is correct for BrailleKeyboard to work. Unfortunately, both buttons take you into Android settings, and their accessibility is outside of the app's control.</p>
+
+<p>The first button opens the keyboard list in the system settings. Find the entry for BrailleKeyboard and move the associated toggle to On. If you wish to continue using BrailleKeyboard when TalkBack is enabled, rather than the Android default, make sure you also change the toggle for the TalkBack Braille keyboard is off. The app does not currently show the state of the default TalkBack keyboard.</p>
+
+<p>The second button opens the keyboard selector. Unfortunately, this particular selector seems to ignore all the accessibility functions including large text and magnification. Within this list you need to select BrailleKeyboard.</p>
+
+<p>When both are correctly set, the first button will read Keyboard Enabled and the second Keyboard Active. Both buttons will be green. If either button's description is different from that described and coloured red, then part of the set up is incomplete and another keyboard is active.</p>
+
+
+<h2 id="basics">Basics <a class="anchor-link" href="#basics" aria-label="Link to section Basics">#</a></h2>
+
+<h3 id="ui">The Keyboard <a class="anchor-link" href="#ui" aria-label="Link to section The Keyboard">#</a></h3>
+<p>The user interface has two modes. The default mode is to take up part of the screen, in the same way as the standard keyboard it replaces. This is useful for people, like the developer, who are sight impaired but still able to read their phone to some extent. The second mode is full screen, allowing the dots to be located by their relationship to the physical dimensions of the device being used. In each case the keyboard displays the 6 dots of a standard Braille cell.</p>
+
+<p>Dots are selected by swiping between them with a single finger to build up the desired cell. Raising the finger triggers the keyboard to use the selected dot pattern to generate a letter or contraction. Dots can be selected in any order, which can be useful when one cell can be started near where the previous cell's swipe was completed.</p>
+
+<p>Spaces are entered by a single tap on the keyboard where there is no dot. If you cannot see the screen, aiming for the centre of the keyboard is a good strategy.</p>
+
+<p>In standard alphabetic mode the dots appear as white circles. In numeric mode, they are neon orange squares. A selected dot doubles in size and a thick white line connects the dots along the path used to swipe them.</p>
+
+<p>When opened on a numeric input, the keyboard automatically opens in numeric mode and will not enter alphabetic mode. The keyboard always announces which mode it has opened in and when it switches modes.</p>
+
+
+<h3 id="gestures">Gestures <a class="anchor-link" href="#gestures" aria-label="Link to section Gestures">#</a></h3>
+<p>Besides tapping for a space, the keyboard supports a number of single swipe gestures, encompassing a full circle of directions, which will also be described in terms of compass directions, where an up swipe is north. This makes describing diagonal swipes easier.</p>
+
+<p>Swiping left, between west and north-west, is Backspace. Swiping right, between east and north-east is Tab.</p>
+
+<p>Swiping down and left, south-west, gives a new line. Swiping down and right, south-east, triggers the text box's action, and can be generally thought of as Done.</p>
+
+<p>Swiping up, north, inverts the keyboard's colours. This is implemented because many apps don't take account of the user's accessibility settings and ignore dark mode. The developer gets around this by inverting the colours of the entire screen, which also inverts the keyboard. The up swipe compensates for this, as no reliable way has been found to automatically detect when the screen colours have been inverted. By default the keyboard assumes dark mode is preferred, but this feature can also be used to implement light mode if desired.</p>
+
+<p>Swiping down, south, closes the keyboard. You will need to tap back into a text field to reopen it.</p>
+
+<p>The keyboard recognises one double finger gesture covering the same left swipe as backspace, which clears all text in the focused text box. This gesture does not work when TalkBack is enabled as single finger swipes are converted to double finger swipes. When TalkBack is enabled the Clear Text swipe is replaced by a tap icon on the keyboard. In default mode this is placed to the bottom left of the keyboard, in full screen mode at the very top centre of the keyboard.</p>
+
+<p>The final gesture, which is a long double finger press, 800ms to be precise, opens the Settings.</p>
+
+
+<h2 id="settings">Settings <a class="anchor-link" href="#settings" aria-label="Link to section Settings">#</a></h2>
+<p>The Settings screen can be accessed by opening the app via its icon, the long two finger press, or by the tap icon, which is located to the bottom right of the screen in the default layout, or the very bottom, centre in the full screen layout.</p>
+
+<p>The first two buttons are described in the Setup section and help enable and show whether the keyboard is correctly set up.</p>
+
+<h3 id="keyboard-speech-setting">Keyboard Speech <a class="anchor-link" href="#keyboard-speech-setting" aria-label="Link to section Keyboard Speech Setting">#</a></h3>
+<p>This button turns the native app speech feedback on or off. By default the speech is on. Note that if TalkBack is enabled, then TalkBack speech takes precedence, and the native feedback and this button are disabled.</p>
+
+
+<h3 id="select-voice-setting">Select Voice <a class="anchor-link" href="#select-voice-setting" aria-label="Link to section Select Voice Setting">#</a></h3>
+<p>This button opens a selector to choose the voice used by the app. By default this is the voice selected for your device. This is superceded by TalkBack, and is disabled whilst TalkBack is active. Within the selector, a single tap will play a sample of a voice, and a double tap selects the voice for use.</p>
+
+<p>Note that only locally generated voices are available for selection. There are two reasons for this. The first is to prevent every keystroke being sent off the device, where it could potentially be intercepted. The second is that the round trip time for cloud speech generation is significant, and causes a disconcerting delay when you want instant feedback on what you are typing.</p>
+
+
+<h3 id="full-screen-setting">Full Screen Mode <a class="anchor-link" href="#full-screen-setting" aria-label="Link to section Full Screen Setting">#</a></h3>
+<p>This button toggles full screen mode on and off. The default is off.</p>
+
+
+<h3 id="email-wordsign-setting">Email Wordsign <a class="anchor-link" href="#email-wordsign-setting" aria-label="Link to section Email Wordsign Setting">#</a></h3>
+<p>This button opens the email wordsign editor. By default the wordsign is disabled. This is a custom wordsign using the @ symbol, added as something that a typical user has to type out repeatedly.</p>
+
+
+<h3 id="phone-wordsign-setting">Phone Number Wordsign <a class="anchor-link" href="#phone-wordsign-setting" aria-label="Link to section Phone Number Wordsign Setting">#</a></h3>
+<p>This button opens the phone number wordsign editor. By default the wordsign is disabled. This is a custom wordsign using the # symbol, added as something that a typical user has to type out repeatedly.</p>
+
+
+<h3 id="read-user-guide-setting">Read User Guide <a class="anchor-link" href="#read-user-guide-setting" aria-label="Link to section Read User Guide Setting">#</a></h3>
+<p>This button gives a brief speech synopsis of how to use the keyboard. The speech remains active even if speech is disabled for the rest of the app.</p>
+
+
+<h3 id="share-user-guide-setting">Share User Guide <a class="anchor-link" href="#share-user-guide-setting" aria-label="Link to section Share User Guide Setting">#</a></h3>
+<p>This button allows you to share the text of the spoken user guide to another app.</p>
+
+
+<h3 id="share-keyboard-setting">Share Keyboard <a class="anchor-link" href="#share-keyboard-setting" aria-label="Link to section Share App Setting">#</a></h3>
+<p>This button allows you to easily share BrailleKeyboard's Google Play Store listing with another person.</p>
+
+
+<h3 id="send-feedback-setting">Send Feedback <a class="anchor-link" href="#send-feedback-setting" aria-label="Link to section Send Feedback Setting">#</a></h3>
+<p>This button creates an email for you to send feedback on the app, whether this be an issue you are having or a feature that would help you. You will need an email app on your device. Otherwise you can email utbech@cantab.net manually.</p>
+
+
+<h3 id="rate-keyboard-setting">Rate Keyboard <a class="anchor-link" href="#rate-keyboard-setting" aria-label="Link to section Rate Keyboard Setting">#</a></h3>
+<p>This button allows you to easily rate and review BrailleKeyboard in the Google Play Store.</p>
+
+
+
+<h3 id="wordsigns">Wordsigns <a class="anchor-link" href="#wordsigns" aria-label="Link to section Wordsigns">#</a></h3>
+<p>UEB has a defined, standard set of wordsigns intended for general use that are part of BrailleKeyboard. However, a couple of custom wordsigns are available, @ and #. These are intended to take an email and a phone number. These can be set in the Settings screen.</p>
+
+
+
+<h3 id="security">Security <a class="anchor-link" href="#security" aria-label="Link to section Security">#</a></h3>
+<p>Being a keyboard, this app has access to everything you type. However, it has no awareness of what you are typing beyond mapping Braille cells directly to text. It has a memory of only six Braille symbols for the purposes of identifying and expanding shortforms.</p>
+
+<p>The app does not have, and does not need, network access. Nothing of what you type is sent off device by this keyboard. This is one of the two reasons that feedback voices are limited to those generated locally on your device. Additionally, the app does not allow Google's standard preferences backup system to copy the settings for this app to the cloud, keeping your email and phone number local to the device.</p>
+
+
+
+<h3 id="known-issue">Known Issue <a class="anchor-link" href="#known-issue" aria-label="Link to section Known Issue">#</a></h3>
+<p>The developer also uses hearing aids via Bluetooth with their phone. When doing this the initial sound is clipped until the channel wakes up and is fully active. This behaviour seems to be down to some excessively aggressive power management somewhere in the loop, and the developer has yet to find a way around it. For the developer, at least, this is not limited just to the keyboard, but affects all audio, whether that be TalkBack or any media player. As such, it seems to be baked into the Bluetooth link between the device and the hearing aids.</p>
+
+
+
+
+
+
+
+
+
+</main>
+
+<footer>
+  <p>Generated with semantic HTML5 and WCAG 2.2-oriented accessibility enhancements.</p>
+</footer>
+</body>
+</html>
